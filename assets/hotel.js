@@ -158,8 +158,19 @@
       .then(function(r){ if (r.status===404) throw new Error("notfound"); if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
       .then(function(j){
         venue = j.venue; rooms = j.roomTypes || []; nights = j.nights;
+        fitGuests();
         tsKey = (typeof j.turnstileSiteKey === "string" && j.turnstileSiteKey) ? j.turnstileSiteKey : null;
       });
+  }
+
+  // The guest list runs to the largest room's capacity (at least 6), keeping the choice.
+  function fitGuests(){
+    var s = $("d-guests"), max = 6;
+    rooms.forEach(function(r){ if (+r.capacity > max) max = +r.capacity; });
+    if (s.options.length === max) return;
+    var cur = +s.value || 2, html = "";
+    for (var i = 1; i <= max; i++) html += "<option" + (i === Math.min(cur, max) ? " selected" : "") + ">" + i + "</option>";
+    s.innerHTML = html;
   }
 
   // dates form
@@ -203,7 +214,7 @@
     withTurnstile(function(){
       if (tsWidget !== null){ try { window.turnstile.reset(tsWidget); } catch(e){} tsToken = ""; return; }
       tsWidget = window.turnstile.render(box, {
-        sitekey: tsKey, action: "book",
+        sitekey: tsKey, action: "book", theme: "light",
         size: box.offsetWidth && box.offsetWidth < 300 ? "compact" : "normal",
         callback: function(t){ tsToken = t; },
         "expired-callback": function(){ tsToken = ""; },
@@ -217,13 +228,16 @@
   function openModal(rt){
     sel = rt;
     $("m-room").textContent = rt.name;
-    var guests = +$("d-guests").value || 2;
-    if (guests > rt.capacity) guests = rt.capacity;
+    var asked = +$("d-guests").value || 2;
+    var guests = Math.min(asked, rt.capacity);
+    var ar = window.ButlrI18n && ButlrI18n.lang === "ar";
+    var capNote = asked > rt.capacity
+      ? ' <span class="cap-note">' + (ar ? "(أقصى سعة لهذه الغرفة)" : "(the most this room sleeps)") + '</span>' : "";
     var cur = venue.currency;
     $("m-sum").innerHTML =
       '<div class="row"><span>'+esc(venue.name)+'</span><b>'+esc([venue.city,venue.country].filter(Boolean).join(", "))+'</b></div>'
       + '<div class="row"><span>Dates</span><b>'+datesText()+'</b></div>'
-      + '<div class="row"><span>Guests</span><b>'+guests+'</b></div>'
+      + '<div class="row"><span>Guests</span><b>'+guests+capNote+'</b></div>'
       + '<div class="row"><span>'+nights+' night'+(nights>1?"s":"")+' × '+money(sel.nightlyRate,cur)+'</span><b>'+money(sel.nightlyRate*nights,cur)+'</b></div>';
     $("m-err").style.display = "none";
     $("modalForm").hidden = false; $("modalDone").hidden = true;
@@ -237,7 +251,13 @@
   function datesText(){
     var vi = $("d-in").value, vo = $("d-out").value;
     var ar = window.ButlrI18n && ButlrI18n.lang === "ar";
-    if (!ar) return esc(vi)+' → '+esc(vo);
+    if (!ar) {
+      var e = function(v){
+        try { var p = v.split("-").map(Number); return new Date(p[0], p[1]-1, p[2], 12).toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" }); }
+        catch(err){ return v; }
+      };
+      return esc(e(vi))+' → '+esc(e(vo));
+    }
     var f = function(v){
       try { var p = v.split("-").map(Number); return new Date(p[0], p[1]-1, p[2], 12).toLocaleDateString("ar-u-nu-latn", { day:"numeric", month:"long", year:"numeric" }).replace(/[\u200e\u200f\u061c]/g, ""); }
       catch(e){ return v; }
