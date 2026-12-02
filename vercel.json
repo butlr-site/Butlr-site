@@ -55,12 +55,63 @@
     {
       "source": "/v/:path*",
       "destination": "/open.html"
+    },
+    {
+      "source": "/download",
+      "destination": "/download.html"
+    },
+    {
+      "source": "/download/",
+      "destination": "/download.html"
     }
   ],
   "redirects": [
     {
       "source": "/download",
-      "destination": "https://apps.apple.com/kw/app/butlr/id6769944247",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*Android.*"
+        }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=com.onebutlr.app",
+      "permanent": false
+    },
+    {
+      "source": "/download",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPad|iPod).*"
+        }
+      ],
+      "destination": "https://apps.apple.com/app/butlr/id6769944247",
+      "permanent": false
+    },
+    {
+      "source": "/download/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*Android.*"
+        }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=com.onebutlr.app",
+      "permanent": false
+    },
+    {
+      "source": "/download/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPad|iPod).*"
+        }
+      ],
+      "destination": "https://apps.apple.com/app/butlr/id6769944247",
       "permanent": false
     },
     {
@@ -250,6 +301,32 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/download",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
+    },
+    {
+      "source": "/download/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
         }
       ]
     }

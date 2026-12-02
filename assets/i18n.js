@@ -15,9 +15,20 @@
  * (body) from Google Fonts, scaled up to sit level with the Latin faces, with
  * an Arabic-only unicode range so Latin words keep the site's own fonts.
  */
+/* Which store this device uses, set on <html data-device> before the page paints
+ * (2026-12-02): pro.css hides the other store's badge, so a phone never sees it
+ * flash. iPadOS Safari reports itself as a Mac, so a Mac with touch is an iPad. */
+(function () {
+  try {
+    var u = navigator.userAgent || '';
+    var d = /Android/i.test(u) ? 'android'
+      : (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) ? 'ios' : '';
+    if (d) document.documentElement.setAttribute('data-device', d);
+  } catch (e) {}
+})();
 (function () {
   var KEY = 'butlr.lang';
-  var DICT_V = '9';
+  var DICT_V = '10';
   var doc = document.documentElement;
   var me = document.currentScript;
   var withLegal = !!(me && me.getAttribute('data-ar') === 'legal');
@@ -416,6 +427,14 @@
       arabicType();
       switcher();
       labelSizes(document.body);
+      // Store badges in Arabic: Apple's and Google's official Arabic artwork (2026-12-02).
+      document.querySelectorAll('img[src="/assets/badges/app-store.svg"]').forEach(function (i) { i.src = '/assets/badges/app-store-ar.svg'; });
+      document.querySelectorAll('img[src="/assets/badges/google-play.png"]').forEach(function (i) { i.src = '/assets/badges/google-play-ar.png'; });
+      // The portal (list your venue, sign-in) is another site and cannot see this
+      // choice: its links carry ?lang=ar (2026-12-02).
+      document.querySelectorAll('a[href^="https://portal.onebutlr.com"]').forEach(function (a) {
+        try { var x = new URL(a.href); if (!x.searchParams.has('lang')) { x.searchParams.set('lang', 'ar'); a.href = x.toString(); } } catch (e) {}
+      });
       // Without storage the choice cannot be remembered: carry it in the links.
       if (!canStore) document.querySelectorAll('a[href]').forEach(function (a) {
         var h = a.getAttribute('href');

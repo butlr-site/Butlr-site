@@ -47,6 +47,12 @@
     }
   }
 
+  // /download: the server already sends iPhone and Android to their store
+  // (vercel.json). An iPad (Mac user agent) reaches the page, so send it here.
+  if (document.documentElement.getAttribute('data-device') === 'ios' && document.body.hasAttribute('data-autostore')) {
+    location.replace('https://apps.apple.com/app/butlr/id6769944247');
+  }
+
   // Legal pages: pressing the contact address also copies it, so it always
   // does something on a device with no mail app (the mailto: still opens).
   if (document.querySelector('.legal')) {
