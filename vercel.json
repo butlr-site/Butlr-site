@@ -9,42 +9,6 @@
       "destination": "/hotel.html"
     },
     {
-      "source": "/app",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/idea",
-      "destination": "/idea.html"
-    },
-    {
-      "source": "/venues",
-      "destination": "/venues.html"
-    },
-    {
-      "source": "/contact",
-      "destination": "/contact.html"
-    },
-    {
-      "source": "/delete-account",
-      "destination": "/delete-account.html"
-    },
-    {
-      "source": "/privacy",
-      "destination": "/privacy.html"
-    },
-    {
-      "source": "/terms",
-      "destination": "/terms.html"
-    },
-    {
-      "source": "/security",
-      "destination": "/security.html"
-    },
-    {
-      "source": "/subprocessors",
-      "destination": "/subprocessors.html"
-    },
-    {
       "source": "/r/:path*",
       "destination": "/open.html"
     },
@@ -66,6 +30,66 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/app",
+      "destination": "/app.html",
+      "permanent": true
+    },
+    {
+      "source": "/idea",
+      "destination": "/idea.html",
+      "permanent": true
+    },
+    {
+      "source": "/venues",
+      "destination": "/venues.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/delete-account",
+      "destination": "/delete-account.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html",
+      "permanent": true
+    },
+    {
+      "source": "/security",
+      "destination": "/security.html",
+      "permanent": true
+    },
+    {
+      "source": "/subprocessors",
+      "destination": "/subprocessors.html",
+      "permanent": true
+    },
+    {
+      "source": "/hotels.html",
+      "destination": "/hotels",
+      "permanent": true
+    },
+    {
+      "source": "/hotel.html",
+      "destination": "/hotels",
+      "permanent": true
+    },
+    {
+      "source": "/download.html",
+      "destination": "/download",
+      "permanent": true
+    },
     {
       "source": "/download",
       "has": [
@@ -301,6 +325,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*).(css|js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },

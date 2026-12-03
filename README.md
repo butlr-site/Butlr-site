@@ -51,3 +51,16 @@ Google Fonts, scaled up and limited to Arabic letters, so Latin words keep the s
 **When you change English copy on a page, change the same key in the Arabic file**, or
 that block shows in English on the Arabic page. After changing either file, bump
 `DICT_V` in `assets/i18n.js` and the `?v=` on its script tag in every page.
+
+## Caching and page addresses
+
+Browsers keep every file in `assets/` ending in `.css` or `.js` for a year without
+asking again (`vercel.json`, 2026-12-04). Each page loads them with a `?v=` tag, so
+**any change to a CSS or JS file must bump its `?v=` in every page that loads it**
+(and `DICT_V` for the Arabic dictionaries), or returning visitors keep the old file.
+Pages themselves are never kept, so a new `?v=` reaches everyone at once.
+
+Each page has one address: the `.html` one that the links, canonical tags and
+sitemap use (`/hotels` and `/download` are the exceptions, without `.html`). The
+short forms (`/contact`, `/venues`, …) redirect to it permanently, and
+`/hotels.html`, `/hotel.html` and `/download.html` redirect to the short form.
