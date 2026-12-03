@@ -1,7 +1,8 @@
 /* Butlr site: English / Arabic.
  *
  * Loaded in <head> on every page. English is the page as written. Arabic is
- * chosen by ?lang=ar (shareable link), then the visitor's saved choice, then
+ * chosen by an /ar/ address (/ar/, /ar/venues.html, ...), then ?lang=ar, then
+ * the visitor's saved choice, then
  * a browser whose first language is Arabic. The switch (English / العربية)
  * sits in the menu and in the footer of every page and remembers the choice.
  *
@@ -28,7 +29,7 @@
 })();
 (function () {
   var KEY = 'butlr.lang';
-  var DICT_V = '11';
+  var DICT_V = '12';
   var doc = document.documentElement;
   var me = document.currentScript;
   var withLegal = !!(me && me.getAttribute('data-ar') === 'legal');
@@ -37,11 +38,34 @@
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) { canStore = false; } }
   function saved() { try { return localStorage.getItem(KEY); } catch (e) { canStore = false; return null; } }
 
+  // Pages with an Arabic address of their own (2026-12-04): /ar/ is the home
+  // page, /ar/venues.html the Arabic For hotels page, and so on. Vercel serves
+  // each from the English file; this script turns it Arabic. The server sends
+  // the canonical and hreflang links for both addresses (vercel.json headers).
+  var PAGE_RE = /^\/(?:(app|venues|idea|contact|privacy|terms|security|subprocessors|delete-account)\.html)?$/;
+  var onArPath = /^\/ar\//.test(location.pathname);
+  /** The same page in the other language, as a path, or null if it has no such address. */
+  function counterpart(to) {
+    var p = location.pathname;
+    if (to === 'en' && onArPath) return p.replace(/^\/ar/, '') || '/';
+    if (to === 'ar' && !onArPath && PAGE_RE.test(p)) return '/ar' + p;
+    return null;
+  }
+  /** A link to this page in the other language, keeping the query and the anchor. */
+  function otherHref(to) {
+    var u = new URL(location.href);
+    var p = counterpart(to);
+    if (p) { u.pathname = p; u.searchParams.delete('lang'); }
+    else u.searchParams.set('lang', to);
+    return u.pathname + u.search + u.hash;
+  }
+
   var lang = 'en';
   var q = null;
   try { q = new URLSearchParams(location.search).get('lang'); }
   catch (e) { var mq = /[?&]lang=(ar|en)\b/.exec(location.search); q = mq && mq[1]; }
-  if (q === 'ar' || q === 'en') { lang = q; save(q); }
+  if (onArPath) { lang = 'ar'; save('ar'); }
+  else if (q === 'ar' || q === 'en') { lang = q; save(q); }
   else {
     var s = saved();
     if (s === 'ar' || s === 'en') lang = s;
@@ -332,9 +356,7 @@
   /* ---------- The switch ---------- */
   function switcher() {
     var other = lang === 'ar' ? 'en' : 'ar';
-    var href = function () {
-      var u = new URL(location.href); u.searchParams.set('lang', other); return u.pathname + u.search + u.hash;
-    };
+    var href = function () { return otherHref(other); };
     var label = other === 'ar' ? 'العربية' : 'English';
     var mk = function (cls) {
       var a = document.createElement('a');
@@ -413,8 +435,7 @@
         var n = document.createElement('p'); n.className = 'legal-note'; n.setAttribute('data-no-i18n', '');
         n.textContent = window.__butlrLegalNote + ' ';
         var en = document.createElement('a');
-        var u = new URL(location.href); u.searchParams.set('lang', 'en');
-        en.href = u.pathname + u.search; en.textContent = 'اقرأ النص الإنجليزي';
+        en.href = otherHref('en'); en.textContent = 'اقرأ النص الإنجليزي';
         en.addEventListener('click', function () { save('en'); });
         n.appendChild(en);
         lede.parentNode.insertBefore(n, lede.nextSibling);
