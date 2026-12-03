@@ -37,7 +37,7 @@ House style: titles use a pipe (`Page | Butlr`), copy uses commas (no middle dot
 ## Arabic (English / العربية)
 
 Every page loads `assets/i18n.js` in its `<head>` (legal pages with `data-ar="legal"`).
-Arabic is chosen by `?lang=ar` (shareable link), then the visitor's saved choice
+Arabic is chosen by an `/ar/` address (below), then `?lang=ar` (shareable link), then the visitor's saved choice
 (`localStorage` key `butlr.lang`), then a browser whose first language is Arabic.
 The switch (English / العربية) is added to the menu and the footer of every page and
 remembers the choice.
@@ -64,3 +64,22 @@ Each page has one address: the `.html` one that the links, canonical tags and
 sitemap use (`/hotels` and `/download` are the exceptions, without `.html`). The
 short forms (`/contact`, `/venues`, …) redirect to it permanently, and
 `/hotels.html`, `/hotel.html` and `/download.html` redirect to the short form.
+
+## Arabic addresses (for search engines)
+
+The home page and the nine content pages each have an Arabic address: `/ar/`,
+`/ar/venues.html`, `/ar/app.html`, `/ar/idea.html`, `/ar/contact.html`, `/ar/privacy.html`,
+`/ar/terms.html`, `/ar/security.html`, `/ar/subprocessors.html`, `/ar/delete-account.html`
+(2026-12-04). Vercel serves each one from the English file (`vercel.json` rewrites),
+and `assets/i18n.js` turns it Arabic because of the `/ar/` path. Relative links such
+as `venues.html` stay inside `/ar/`, so **asset paths in these pages must start with
+`/`** (`/assets/...`), or they break under `/ar/`.
+
+The canonical and hreflang links of these pages are sent as an HTTP `Link` header
+(`vercel.json` headers), not written in the HTML, because one HTML file serves both
+addresses. **Do not add a `<link rel="canonical">` to these pages.** A new page that
+gets an Arabic address needs its rewrite, its two header rules, its entry in
+`PAGE_RE` in `assets/i18n.js`, and its two sitemap entries.
+
+The language switch moves between the two addresses. Pages without an Arabic
+address (the booking pages, download) still switch with `?lang=`.

@@ -1,6 +1,46 @@
 {
   "rewrites": [
     {
+      "source": "/ar/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ar/app.html",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/ar/venues.html",
+      "destination": "/venues.html"
+    },
+    {
+      "source": "/ar/idea.html",
+      "destination": "/idea.html"
+    },
+    {
+      "source": "/ar/contact.html",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/ar/privacy.html",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/ar/terms.html",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/ar/security.html",
+      "destination": "/security.html"
+    },
+    {
+      "source": "/ar/subprocessors.html",
+      "destination": "/subprocessors.html"
+    },
+    {
+      "source": "/ar/delete-account.html",
+      "destination": "/delete-account.html"
+    },
+    {
       "source": "/hotels",
       "destination": "/hotels.html"
     },
@@ -30,6 +70,61 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/ar",
+      "destination": "/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/index.html",
+      "destination": "/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/app",
+      "destination": "/ar/app.html",
+      "permanent": true
+    },
+    {
+      "source": "/ar/venues",
+      "destination": "/ar/venues.html",
+      "permanent": true
+    },
+    {
+      "source": "/ar/idea",
+      "destination": "/ar/idea.html",
+      "permanent": true
+    },
+    {
+      "source": "/ar/contact",
+      "destination": "/ar/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/ar/privacy",
+      "destination": "/ar/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/ar/terms",
+      "destination": "/ar/terms.html",
+      "permanent": true
+    },
+    {
+      "source": "/ar/security",
+      "destination": "/ar/security.html",
+      "permanent": true
+    },
+    {
+      "source": "/ar/subprocessors",
+      "destination": "/ar/subprocessors.html",
+      "permanent": true
+    },
+    {
+      "source": "/ar/delete-account",
+      "destination": "/ar/delete-account.html",
+      "permanent": true
+    },
     {
       "source": "/app",
       "destination": "/app.html",
@@ -360,6 +455,186 @@
         {
           "key": "Vary",
           "value": "User-Agent"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/>; rel=\"canonical\", <https://onebutlr.com/>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/ar/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/ar/>; rel=\"canonical\", <https://onebutlr.com/>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/app.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/app.html>; rel=\"canonical\", <https://onebutlr.com/app.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/app.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/app.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/ar/app.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/ar/app.html>; rel=\"canonical\", <https://onebutlr.com/app.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/app.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/app.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/venues.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/venues.html>; rel=\"canonical\", <https://onebutlr.com/venues.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/venues.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/venues.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/ar/venues.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/ar/venues.html>; rel=\"canonical\", <https://onebutlr.com/venues.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/venues.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/venues.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/idea.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/idea.html>; rel=\"canonical\", <https://onebutlr.com/idea.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/idea.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/idea.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/ar/idea.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/ar/idea.html>; rel=\"canonical\", <https://onebutlr.com/idea.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/idea.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/idea.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/contact.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/contact.html>; rel=\"canonical\", <https://onebutlr.com/contact.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/contact.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/contact.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/ar/contact.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/ar/contact.html>; rel=\"canonical\", <https://onebutlr.com/contact.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/contact.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/contact.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/privacy.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/privacy.html>; rel=\"canonical\", <https://onebutlr.com/privacy.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/privacy.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/privacy.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/ar/privacy.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/ar/privacy.html>; rel=\"canonical\", <https://onebutlr.com/privacy.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/privacy.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/privacy.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/terms.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/terms.html>; rel=\"canonical\", <https://onebutlr.com/terms.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/terms.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/terms.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/ar/terms.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/ar/terms.html>; rel=\"canonical\", <https://onebutlr.com/terms.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/terms.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/terms.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/security.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/security.html>; rel=\"canonical\", <https://onebutlr.com/security.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/security.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/security.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/ar/security.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/ar/security.html>; rel=\"canonical\", <https://onebutlr.com/security.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/security.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/security.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/subprocessors.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/subprocessors.html>; rel=\"canonical\", <https://onebutlr.com/subprocessors.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/subprocessors.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/subprocessors.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/ar/subprocessors.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/ar/subprocessors.html>; rel=\"canonical\", <https://onebutlr.com/subprocessors.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/subprocessors.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/subprocessors.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/delete-account.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/delete-account.html>; rel=\"canonical\", <https://onebutlr.com/delete-account.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/delete-account.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/delete-account.html>; rel=\"alternate\"; hreflang=\"x-default\""
+        }
+      ]
+    },
+    {
+      "source": "/ar/delete-account.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://onebutlr.com/ar/delete-account.html>; rel=\"canonical\", <https://onebutlr.com/delete-account.html>; rel=\"alternate\"; hreflang=\"en\", <https://onebutlr.com/ar/delete-account.html>; rel=\"alternate\"; hreflang=\"ar\", <https://onebutlr.com/delete-account.html>; rel=\"alternate\"; hreflang=\"x-default\""
         }
       ]
     }
