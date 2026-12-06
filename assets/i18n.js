@@ -29,7 +29,7 @@
 })();
 (function () {
   var KEY = 'butlr.lang';
-  var DICT_V = '12';
+  var DICT_V = '13';
   var doc = document.documentElement;
   var me = document.currentScript;
   var withLegal = !!(me && me.getAttribute('data-ar') === 'legal');
