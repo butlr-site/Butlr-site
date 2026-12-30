@@ -52,6 +52,19 @@ Google Fonts, scaled up and limited to Arabic letters, so Latin words keep the s
 that block shows in English on the Arabic page. After changing either file, bump
 `DICT_V` in `assets/i18n.js` and the `?v=` on its script tag in every page.
 
+**The Arabic pages are files (2026-12-31).** `ar/index.html`, `ar/app.html`, ... are written by
+`tools/arabic/build.mjs` from the English pages and the dictionaries, so search engines read Arabic
+(before, `/ar/` served the English file and Google filed `/ar/app.html` as a copy of `/app.html`).
+Never edit `ar/*.html` by hand. After changing an English page, `assets/i18n.js` or an Arabic
+dictionary, run:
+
+```
+cd tools/arabic && npm ci && node build.mjs
+```
+
+and commit the changed `ar/` files. `node build.mjs --check` fails if any is out of date.
+The browser still finishes each Arabic page (mirroring, fonts, the switch). `tools/` is not served.
+
 ## Caching and page addresses
 
 Browsers keep every file in `assets/` ending in `.css` or `.js` for a year without

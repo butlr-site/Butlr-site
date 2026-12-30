@@ -1,0 +1,13 @@
+{
+  "name": "butlr-site-arabic-build",
+  "private": true,
+  "description": "Writes the Arabic pages (ar/*.html) from the English pages and assets/i18n-ar*.js. Not part of the served site.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "dependencies": {
+    "jsdom": "26.1.0"
+  }
+}

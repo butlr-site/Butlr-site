@@ -11,7 +11,9 @@
  * (legal pages also load assets/i18n-ar-legal.js, named by data-ar="legal"
  * on this script tag), and the page's left/right CSS is mirrored at run time
  * (margins, paddings, borders, positions, text alignment and transforms), so
- * no page needs a second stylesheet. Text the booking pages add later is
+ * no page needs a second stylesheet. The /ar/ pages are written out in
+ * Arabic ahead of time (ar/*.html, from tools/arabic/build.mjs) so search
+ * engines see Arabic; this script then finishes them in the browser. Text the booking pages add later is
  * translated as it arrives. Arabic type is Amiri (headings) and Markazi Text
  * (body) from Google Fonts, scaled up to sit level with the Latin faces, with
  * an Arabic-only unicode range so Latin words keep the site's own fonts.
@@ -29,7 +31,7 @@
 })();
 (function () {
   var KEY = 'butlr.lang';
-  var DICT_V = '13';
+  var DICT_V = '14';
   var doc = document.documentElement;
   var me = document.currentScript;
   var withLegal = !!(me && me.getAttribute('data-ar') === 'legal');
@@ -444,10 +446,6 @@
       var t = lookup(document.title); if (t) document.title = strip(t);
       var md = document.querySelector('meta[name=description]');
       if (md) { var d = lookup(md.content); if (d) md.content = strip(d); }
-      mirror();
-      arabicType();
-      switcher();
-      labelSizes(document.body);
       // Store badges in Arabic: Apple's and Google's official Arabic artwork (2026-12-02).
       document.querySelectorAll('img[src="/assets/badges/app-store.svg"]').forEach(function (i) { i.src = '/assets/badges/app-store-ar.svg'; });
       document.querySelectorAll('img[src="/assets/badges/google-play.png"]').forEach(function (i) { i.src = '/assets/badges/google-play-ar.png'; });
@@ -456,6 +454,15 @@
       document.querySelectorAll('a[href^="https://portal.onebutlr.com"]').forEach(function (a) {
         try { var x = new URL(a.href); if (!x.searchParams.has('lang')) { x.searchParams.set('lang', 'ar'); a.href = x.toString(); } } catch (e) {}
       });
+      // The Arabic files under ar/ are written from the English pages by
+      // tools/arabic/build.mjs, which runs this script up to here: the text is
+      // Arabic in the file itself, so search engines read Arabic (2026-12-31).
+      // Mirroring, fonts, the switch and label sizes stay live in the browser.
+      if (window.__butlrPrerender) return;
+      mirror();
+      arabicType();
+      switcher();
+      labelSizes(document.body);
       // Without storage the choice cannot be remembered: carry it in the links.
       if (!canStore) document.querySelectorAll('a[href]').forEach(function (a) {
         var h = a.getAttribute('href');
