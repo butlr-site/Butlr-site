@@ -1,46 +1,6 @@
 {
   "rewrites": [
     {
-      "source": "/ar/",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/ar/app.html",
-      "destination": "/app.html"
-    },
-    {
-      "source": "/ar/venues.html",
-      "destination": "/venues.html"
-    },
-    {
-      "source": "/ar/idea.html",
-      "destination": "/idea.html"
-    },
-    {
-      "source": "/ar/contact.html",
-      "destination": "/contact.html"
-    },
-    {
-      "source": "/ar/privacy.html",
-      "destination": "/privacy.html"
-    },
-    {
-      "source": "/ar/terms.html",
-      "destination": "/terms.html"
-    },
-    {
-      "source": "/ar/security.html",
-      "destination": "/security.html"
-    },
-    {
-      "source": "/ar/subprocessors.html",
-      "destination": "/subprocessors.html"
-    },
-    {
-      "source": "/ar/delete-account.html",
-      "destination": "/delete-account.html"
-    },
-    {
       "source": "/hotels",
       "destination": "/hotels.html"
     },
