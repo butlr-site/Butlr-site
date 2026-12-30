@@ -417,7 +417,9 @@ body.pro{font-size:15.5px;}
 .pro .lead,.pro .statement-sub,.pro .tile-b p,.pro .ptile p,.legacy .lead{text-wrap:balance;}
 
 /* Hero line under "Connecting people to places" exactly as approved: small tracked capitals */
-.hero .lede{font-size:clamp(10.5px,.85vw,12px)!important;line-height:2.1!important;letter-spacing:1.6px!important;text-transform:uppercase!important;font-weight:400!important;max-width:60ch!important;text-wrap:wrap!important;}
+.hero .lede{font-size:clamp(10.5px,.85vw,12px)!important;line-height:2.1!important;letter-spacing:1.6px!important;text-transform:uppercase!important;font-weight:400!important;max-width:60ch!important;text-wrap:balance!important;}
+/* Each sentence of the home tagline on its own line(s), balanced, so no word sits alone (2026-12-31). */
+.hero p.lede span.ln{display:block;text-wrap:balance;font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;}
 .hero .kick{font-size:11px!important;letter-spacing:3.5px!important;}
 /* The two home tiles: same text block on both sides */
 .tile-b p{max-width:28em;margin-left:auto;margin-right:auto;}

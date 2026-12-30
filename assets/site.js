@@ -76,3 +76,56 @@
     });
   }
 })();
+
+/* No word alone on the last line (2026-12-31). The last two words of every
+ * paragraph, list item, caption and heading are joined by a no-break space,
+ * so a line never ends a block with one word on its own, at any screen size,
+ * in English or Arabic. Runs after the page is translated (on load); skipped
+ * when the two words together are long enough to crowd a narrow screen
+ * (over 30 letters), or wider than the block. */
+(function () {
+  var SEL = 'p,li,figcaption,blockquote,dd,h1,h2,h3,h4,.lede,.lead,.sub';
+  /** The width on screen of the last `len` characters of the text nodes. */
+  function widthOfEnd(nodes, len) {
+    var r = document.createRange(), left = len, i = nodes.length - 1, end = nodes[i], endOff = end.nodeValue.replace(/\s+$/, '').length;
+    var off = endOff;
+    while (i >= 0) { var v = nodes[i].nodeValue.slice(0, i === nodes.length - 1 ? endOff : undefined); if (v.length >= left) { off = v.length - left; break; } left -= v.length; i--; }
+    if (i < 0) return 0;
+    r.setStart(nodes[i], off); r.setEnd(end, endOff);
+    // One line (a link inside the pair gives more than one box on that line).
+    var rects = r.getClientRects(), lo = Infinity, hi = -Infinity, top = null;
+    for (var k = 0; k < rects.length; k++) {
+      if (!rects[k].width) continue;
+      if (top === null) top = rects[k].top; else if (Math.abs(rects[k].top - top) > 4) return Infinity;
+      lo = Math.min(lo, rects[k].left); hi = Math.max(hi, rects[k].right);
+    }
+    return hi > lo ? hi - lo : 0;
+  }
+  function keepLastWordsTogether() {
+    document.querySelectorAll(SEL).forEach(function (el) {
+      if (el.querySelector('p,li,div') || (el.closest && el.closest('svg,[data-no-i18n]'))) return;
+      if (el.textContent.trim().split(/\s+/).length < 4) return;
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, nodes = [];
+      while ((n = w.nextNode())) nodes.push(n);
+      // The space between the last two words, even when one of them is a link.
+      var full = nodes.map(function (x) { return x.nodeValue; }).join('');
+      var m = /(\S+)(\s+)(\S+)\s*$/.exec(full);
+      if (!m || m[2] === '\u00A0' || m[1].length + m[3].length > 30) return;
+      var from = m.index + m[1].length, to = from + m[2].length, at = 0;
+      var room = el.clientWidth, was = nodes.map(function (x) { return x.nodeValue; });
+      nodes.forEach(function (x) {
+        var v = x.nodeValue, a = Math.max(from - at, 0), b = Math.min(to - at, v.length);
+        if (a < b) x.nodeValue = v.slice(0, a) + (at + a === from ? '\u00A0' : '') + v.slice(b);
+        at += v.length;
+      });
+      // The joined pair must fit the block as it was.
+      // If not, put the space back and even out the lines instead.
+      if (room && widthOfEnd(nodes, m[1].length + 1 + m[3].length) > room) {
+        nodes.forEach(function (x, i) { x.nodeValue = was[i]; });
+        el.style.textWrap = 'balance';
+      }
+    });
+  }
+  if (document.readyState === 'complete') keepLastWordsTogether();
+  else window.addEventListener('load', keepLastWordsTogether);
+})();
